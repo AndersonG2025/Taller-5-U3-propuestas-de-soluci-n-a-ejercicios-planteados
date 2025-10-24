@@ -1,0 +1,82 @@
+﻿@model Front_Login.Models.Usuario
+
+@{
+    ViewData["Title"] = "Nuevo Usuario";
+}
+
+<h2>Registrar Nuevo Usuario</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<form asp-action="Create" method="post">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary()
+        </div>
+    }
+
+    <div class="form-group">
+        <label asp-for="NombreUsuario" class="control-label"></label>
+        <input asp-for="NombreUsuario" class="form-control" required />
+        <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ApellidosUsuario" class="control-label"></label>
+        <input asp-for="ApellidosUsuario" class="form-control" required />
+        <span asp-validation-for="ApellidosUsuario" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="EmailUsuario" class="control-label"></label>
+        <input asp-for="EmailUsuario" class="form-control" type="email" required />
+        <span asp-validation-for="EmailUsuario" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UserUsuario" class="control-label"></label>
+        <input asp-for="UserUsuario" class="form-control" required />
+        <span asp-validation-for="UserUsuario" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PassUsuario" class="control-label"></label>
+        <input asp-for="PassUsuario" class="form-control" type="password" required />
+        <span asp-validation-for="PassUsuario" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Rol:</label>
+        <select asp-for="FkIdRol.IdRol" class="form-control" required>
+            <option value="">Seleccione un rol</option>
+            @if (ViewBag.Roles != null)
+            {
+                @foreach (var rol in ViewBag.Roles)
+                {
+                    <option value="@rol.IdRol">@rol.NombreRol</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="FkIdRol.IdRol" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Estado" class="control-label"></label>
+        <input asp-for="Estado" class="form-control" />
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="@Url.Action("Index", "Usuarios")" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

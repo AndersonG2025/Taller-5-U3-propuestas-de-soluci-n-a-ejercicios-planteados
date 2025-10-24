@@ -1,0 +1,51 @@
+﻿@model List<Front_Login.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<h2>Gestión de Usuarios</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="mb-3">
+    <a href="@Url.Action("Create", "Usuarios")" class="btn btn-primary">Nuevo Usuario</a>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Email</th>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.IdUsuario</td>
+                    <td>@usuario.NombreUsuario</td>
+                    <td>@usuario.ApellidosUsuario</td>
+                    <td>@usuario.EmailUsuario</td>
+                    <td>@usuario.UserUsuario</td>
+                    <td>@usuario.FkIdRol?.NombreRol</td>
+                    <td>@usuario.Estado</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">No hay usuarios registrados.</div>
+}
